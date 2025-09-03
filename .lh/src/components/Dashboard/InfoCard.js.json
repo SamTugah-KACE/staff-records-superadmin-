@@ -1,0 +1,18 @@
+{
+    "sourceFile": "src/components/Dashboard/InfoCard.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 0,
+            "patches": [
+                {
+                    "date": 1756883134856,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                }
+            ],
+            "date": 1756883134856,
+            "name": "Commit-0",
+            "content": "import { useEffect, useState } from 'react';\r\nimport axios from 'axios';\r\nimport './InfoCard.css';\r\nimport { GoOrganization } from \"react-icons/go\";\r\nimport { BsBuildingCheck, BsBuildingX } from \"react-icons/bs\";\r\n\r\nconst InfoCard = ({ title, description, icon, value, color, colorRgb, bgOpacity, style }) => {\r\n  const cardStyle = {\r\n    '--card-accent-color': color,\r\n    '--card-accent-rgb': colorRgb || '74, 108, 247', \r\n    '--card-bg-opacity': bgOpacity || '0.1',\r\n    ...style\r\n  };\r\n  \r\n  return (\r\n    <div className=\"info-card\" style={cardStyle}>\r\n      <div className=\"card-icon\">{icon}</div>\r\n      <div className=\"card-content\">\r\n        <h3 className=\"card-title\">{title}</h3>\r\n        <p className=\"card-description\">{description}</p>\r\n        <div className=\"card-value\">{value}</div>\r\n      </div>\r\n    </div>\r\n  );\r\n};\r\n\r\nexport const InfoCardsContainer = () => {\r\n  const [organizations, setOrganizations] = useState([]);\r\n  const [loading, setLoading] = useState(true);\r\n  const [error, setError] = useState(null);\r\n\r\n  // Fetch data from backend (same endpoint as OrganizationTable)\r\n  useEffect(() => {\r\n    const fetchData = async () => {\r\n      try {\r\n        const response = await axios.get('https://staff-records-backend.onrender.com/api/organizations');\r\n        setOrganizations(response.data);\r\n      } catch (err) {\r\n        setError(err.message);\r\n        console.error(\"Failed to fetch organizations:\", err);\r\n      } finally {\r\n        setLoading(false);\r\n      }\r\n    };\r\n    fetchData();\r\n  }, []);\r\n\r\n  if (loading) return <div>Loading...</div>;\r\n  if (error) return <div>Error: {error}</div>;\r\n\r\n  const activeOrgs = organizations.filter(org => org.is_active).length;\r\n\r\n  const cardData = [\r\n    {\r\n      title: 'Total Organizations',\r\n      description: 'Total Number of Organizations',\r\n      value: organizations.length.toString(),\r\n      icon: <GoOrganization />,\r\n      color: '#2196F3',\r\n      colorRgb: '33, 150, 243',\r\n    },\r\n    {\r\n      title: 'Active Organizations',\r\n      description: 'Currently Active Organizations',\r\n      value: activeOrgs.toString(),\r\n      icon: <BsBuildingCheck />,\r\n      color: '#4CAF50',\r\n      colorRgb: '76, 175, 80',\r\n    },\r\n    {\r\n      title: 'Inactive Organizations',\r\n      description: 'Currently Inactive Organizations',\r\n      value: (organizations.length - activeOrgs).toString(),\r\n      icon: <BsBuildingX />,\r\n      color: '#F44336',\r\n      colorRgb: '244, 67, 54',\r\n    },\r\n  ];\r\n\r\n  return (\r\n    <div className=\"cards-container\">\r\n      {cardData.map((card, index) => (\r\n        <InfoCard\r\n          key={index}\r\n          title={card.title}\r\n          description={card.description}\r\n          value={card.value}\r\n          icon={card.icon}\r\n          color={card.color}\r\n          style={{\r\n            '--card-accent-color': card.color,\r\n            '--card-accent-rgb': card.colorRgb,\r\n            '--card-bg-opacity': card.bgOpacity || '0.1',\r\n          }}\r\n        />\r\n      ))}\r\n    </div>\r\n  );\r\n};\r\n\r\nexport default InfoCard;"
+        }
+    ]
+}

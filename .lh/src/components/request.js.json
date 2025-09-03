@@ -1,0 +1,22 @@
+{
+    "sourceFile": "src/components/request.js",
+    "activeCommit": 0,
+    "commits": [
+        {
+            "activePatchIndex": 1,
+            "patches": [
+                {
+                    "date": 1756852147962,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n"
+                },
+                {
+                    "date": 1756883010005,
+                    "content": "Index: \n===================================================================\n--- \n+++ \n@@ -2,9 +2,9 @@\n import axios from \"axios\";\r\n \r\n // Create an Axios instance with default config\r\n const api = axios.create({\r\n-  baseURL: process.env.REACT_APP_API_URL || \"https://staged-staff-records-backend.onrender.com/api\",\r\n+  baseURL: process.env.REACT_APP_API_URL || \"https://staff-records-backend.onrender.com/api\",\r\n   withCredentials: true, // For cookies (if using session-based auth)\r\n   headers: {\r\n     \"Content-Type\": \"application/json\", // Default, can be overridden per request\r\n   },\r\n"
+                }
+            ],
+            "date": 1756852147962,
+            "name": "Commit-0",
+            "content": "// src/components/request.js\r\nimport axios from \"axios\";\r\n\r\n// Create an Axios instance with default config\r\nconst api = axios.create({\r\n  baseURL: process.env.REACT_APP_API_URL || \"https://staged-staff-records-backend.onrender.com/api\",\r\n  withCredentials: true, // For cookies (if using session-based auth)\r\n  headers: {\r\n    \"Content-Type\": \"application/json\", // Default, can be overridden per request\r\n  },\r\n});\r\n\r\n// Optional: Add request/response interceptors\r\napi.interceptors.request.use(\r\n  (config) => {\r\n    // Modify requests before sending (e.g., add auth token)\r\n    const token = localStorage.getItem(\"access_token\");\r\n    if (token) {\r\n      config.headers.Authorization = `Bearer ${token}`;\r\n    }\r\n    return config;\r\n  },\r\n  (error) => Promise.reject(error)\r\n);\r\n\r\napi.interceptors.response.use(\r\n  (response) => response,\r\n  (error) => {\r\n    // Handle errors globally (e.g., redirect on 401)\r\n    if (error.response?.status === 401) {\r\n      window.location.href = \"/superadmin/login\"; // Redirect to login\r\n    }\r\n    return Promise.reject(error);\r\n  }\r\n);\r\n\r\nexport default api;"
+        }
+    ]
+}
